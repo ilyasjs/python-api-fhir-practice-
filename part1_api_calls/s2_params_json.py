@@ -32,7 +32,7 @@ def sample_bundle():
             {
                 'resource': {
                     'id': '1',
-                    
+                    'name': [{'family': 'Andersson'}],
                 }
             },
             {
