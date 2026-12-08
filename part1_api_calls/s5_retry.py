@@ -2,7 +2,7 @@ import time
 import requests
 import logging
 
-logging.basicConfig(level=logging.CRITICAL, format='%(asctime)s %(levelname)s %(message)s')
+logging.basicConfig(level=logging.INFO, format='%(asctime)s %(levelname)s %(message)s')
 
 
 def get_with_retry(url, retries=3):
@@ -14,7 +14,7 @@ def get_with_retry(url, retries=3):
 
         if resp is not None and resp.status_code < 500 and resp.status_code != 429:
             return resp
-        logging.critical('attempt %s failed', attempt)
+        logging.info('attempt %s failed', attempt)
         time.sleep(2 ** attempt)
 
     raise RuntimeError('failed after ' + str(retries) + ' attempts')
